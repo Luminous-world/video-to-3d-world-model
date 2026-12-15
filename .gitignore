@@ -221,3 +221,106 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==============================================================================
+# Project-Specific Ignores: World Model Evaluation & Web App
+# ==============================================================================
+
+# AI model weights and checkpoints
+# Excluded to prevent exceeding GitHub file size limits and violating model redistribution licenses
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.pb
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# Video inputs and high-bit-depth / raw imaging files
+# Excluded because video streams and HDR/depth images rapidly bloat repository history
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.gif
+*.exr
+*.hdr
+*.tif
+*.tiff
+
+# 3D meshes, point clouds, 3D Gaussian Splatting, and numerical tensor outputs
+# Excluded because reconstructed 3D assets and dense arrays are large binary artifacts
+*.ply
+*.obj
+*.mtl
+*.glb
+*.gltf
+*.fbx
+*.stl
+*.usd
+*.usda
+*.usdc
+*.usdz
+*.splat
+*.ksplat
+*.pcd
+*.las
+*.laz
+*.npy
+*.npz
+*.parquet
+*.arrow
+*.lmdb
+*.mdb
+
+# Dataset archives
+# Excluded because compressed datasets should be downloaded via scripts rather than versioned in Git
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.7z
+*.rar
+
+# Experiment tracking and ML visualization logs
+# Excluded because training and evaluation logs are generated locally per run
+events.out.tfevents.*
+wandb/
+mlruns/
+lightning_logs/
+
+# Experimental Web app dependencies, local secrets, and temporary files
+# Excluded to keep third-party packages, local API keys, and user-uploaded media out of Git
+node_modules/
+.next/
+.nuxt/
+.vite/
+*.tsbuildinfo
+.env.local
+.env.*.local
+.gradio/
+flagged/
+uploads/
+tmp/
+temp/
+
+# Project data and output directories
+# Excluded as a safety net for standard image/text outputs (e.g., PNG frames, large CSV/JSON dumps)
+data/
+datasets/
+checkpoints/
+weights/
+outputs/
+results/
+
+# OS-generated metadata files
+# Excluded to avoid polluting commits with platform-specific hidden files
+.DS_Store
+Thumbs.db
+desktop.ini
